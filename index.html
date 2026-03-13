@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    
+    <title>Marmoraria Campos | Preço Bom em Mármores e Granitos</title>
+    <meta name="description" content="Marmoraria em Campos dos Goytacazes com o melhor preço. Peça já seu orçamento para pias, bancadas, soleiras e revestimentos.">
+    
+    <meta property="og:title" content="Marmoraria Campos - Preço Bom e Entrega Rápida">
+    <meta property="og:description" content="Peça já seu orçamento sem compromisso. Trabalhamos com os melhores materiais e preços da região.">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #1e1e2f;
+        }
+
+        :root {
+            --primary: #3a2c1b;       /* tom de mármore escuro / terroso */
+            --primary-light: #5e4b33;
+            --accent: #d4af37;         /* dourado / granito premium */
+            --accent-soft: #f5e7c8;
+            --whatsapp: #25d366;
+            --whatsapp-dark: #128C7E;
+            --gray-bg: #f5f5f5;
+            --gray-border: #dddddd;
+        }
+
+        /* BOTÃO WHATSAPP FLUTUANTE */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 20px;
+            background-color: #25d366;
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 38px;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.5);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            border: 3px solid white;
+            transition: transform 0.2s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.05);
+        }
+
+        .header {
+            background: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--accent-soft);
+            position: sticky;
+            top: 0;
+            z-index: 90;
+        }
+
+        .logo h1 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .logo p {
+            font-size: 0.8rem;
+            color: #5f5f6b;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .logo p i {
+            color: var(--accent);
+        }
+
+        .header-phone {
+            background: var(--primary);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--accent);
+        }
+
+        /* HERO: PREÇO BOM É DESTAQUE */
+        .hero {
+            background: linear-gradient(145deg, #ffffff 0%, #fcf9f2 100%);
+            padding: 2.5rem 5% 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--gray-border);
+        }
+
+        .hero h2 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.2;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero h2 span {
+            background: var(--accent);
+            color: #1e1e2f;
+            padding: 0.2rem 0.7rem;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 2rem;
+        }
+
+        .hero-sub {
+            font-size: 1.2rem;
+            color: #2d2d3a;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .hero-preco {
+            background: var(--primary);
+            color: white;
+            padding: 1.2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.8rem;
+            max-width: 500px;
+            margin: 1.8rem auto;
+            box-shadow: 0 6px 0 #1e1e2f;
+        }
+
+        .hero-preco small {
+            font-size: 1rem;
+            display: block;
+            color: var(--accent-soft);
+        }
+
+        .beneficios-rapidos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem 2rem;
+            margin: 2rem 0 1rem;
+        }
+
+        .beneficios-rapidos span {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .beneficios-rapidos i {
+            color: var(--accent);
+            font-size: 1.3rem;
+        }
+
+        /* CARROSEL DE MATERIAIS (cards) */
+        .materiais {
+            padding: 1.5rem 5%;
+            background: white;
+        }
+
+        .materiais h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .card-material {
+            background: var(--gray-bg);
+            border-radius: 24px;
+            padding: 1.5rem 0.5rem;
+            text-align: center;
+            border: 1px solid var(--gray-border);
+            transition: transform 0.2s;
+        }
+
+        .card-material:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .card-material i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-material h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .card-material p {
+            color: var(--primary-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* CHAMADA PARA ORÇAMENTO */
+        .cta-orcamento {
+            background: var(--accent-soft);
+            padding: 2rem 5%;
+            text-align: center;
+        }
+
+        .cta-orcamento h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .btn-whatsapp-large {
+            background: var(--whatsapp);
+            color: white;
+            font-size: 2rem;
+            padding: 1.2rem 1.8rem;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            margin: 1.5rem 0;
+            box-shadow: 0 8px 0 var(--whatsapp-dark);
+            border: 2px solid white;
+        }
+
+        .btn-whatsapp-large:active {
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 var(--whatsapp-dark);
+        }
+
+        .btn-phone-large {
+            background: var(--primary);
+            color: white;
+            font-size: 1.5rem;
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: 1rem;
+            border: 2px solid var(--accent);
+        }
+
+        /* PROVA SOCIAL */
+        .prova-social {
+            padding: 2.5rem 5%;
+            background: white;
+        }
+
+        .avaliacoes {
+            display: flex;
+            gap: 1.5rem;
+            overflow-x: auto;
+            padding: 1rem 0;
+            scroll-snap-type: x mandatory;
+        }
+
+        .avaliacao-card {
+            background: var(--gray-bg);
+            border-radius: 24px;
+            padding: 1.8rem;
+            min-width: 280px;
+            scroll-snap-align: start;
+            border-left: 6px solid var(--accent);
+        }
+
+        .estrelas {
+            color: var(--accent);
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .avaliacao-card p {
+            font-style: italic;
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+        }
+
+        .cliente-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cliente-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* FAQ e Diferenciais */
+        .faq-section {
+            background: var(--gray-bg);
+            padding: 2.5rem 5%;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            border-bottom: 4px solid var(--accent);
+        }
+
+        .faq-item h3 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .faq-item p {
+            color: #2d2d3a;
+            padding-left: 0.5rem;
+        }
+
+        /* LOCALIZAÇÃO E REGIÕES ATENDIDAS */
+        .regioes {
+            padding: 2.5rem 5%;
+            background: white;
+        }
+
+        .bairros-lista {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin: 1.5rem 0;
+        }
+
+        .bairro-tag {
+            background: var(--accent-soft);
+            color: var(--primary);
+            padding: 0.6rem 1.2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .mapa-placeholder {
+            background: var(--gray-bg);
+            border-radius: 30px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border: 2px dashed var(--primary-light);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .mapa-placeholder i {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 2rem 5%;
+            text-align: center;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .footer-contato {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 450px) {
+            .hero h2 { font-size: 1.9rem; }
+            .hero h2 span { font-size: 1.6rem; }
+            .hero-preco { font-size: 1.4rem; }
+            .btn-whatsapp-large { font-size: 1.5rem; padding: 1rem; }
+            .header-phone span { display: none; }
+            .logo h1 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- WHATSAPP FLUTUANTE -->
+    <a href="https://wa.me/5522999999999?text=Olá!%20Vi%20o%20anúncio%20da%20marmoraria%20e%20quero%20um%20PREÇO%20BOM%20para%20uma%20bancada%20em%20Campos." class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <header class="header">
+        <div class="logo">
+            <h1>Marmoraria Campos</h1>
+            <p><i class="fas fa-map-marker-alt"></i> Campos dos Goytacazes - RJ</p>
+        </div>
+        <a href="tel:552227200000" class="header-phone">
+            <i class="fas fa-phone-alt"></i> <span>(22) 2720-0000</span>
+        </a>
+    </header>
+
+    <!-- HERO: PREÇO BOM + URGÊNCIA -->
+    <section class="hero">
+        <h2>Mármore e Granito com <span>PREÇO BOM</span></h2>
+        <div class="hero-sub">em Campos dos Goytacazes e região</div>
+
+        <div class="hero-preco">
+            💰 PREÇO DIRETO DE FÁBRICA
+            <small>sem intermediário, sem taxa extra</small>
+        </div>
+
+        <div class="beneficios-rapidos">
+            <span><i class="fas fa-ruler-combined"></i> Medimos sem compromisso</span>
+            <span><i class="fas fa-truck"></i> Instalação rápida</span>
+            <span><i class="fas fa-gem"></i> Mais de 50 cores</span>
+            <span><i class="fas fa-hand-holding-usd"></i> Parcelamos no cartão</span>
+        </div>
+    </section>
+
+    <!-- Cards de materiais (sugestão) -->
+    <section class="materiais">
+        <h3>✨ Pedras mais procuradas com ótimo preço</h3>
+        <div class="cards-container">
+            <div class="card-material">
+                <i class="fas fa-mountain"></i>
+                <h4>Mármore Branco</h4>
+                <p>a partir de R$ 390/m²</p>
+            </div>
+            <div class="card-material">
+                <i class="fas fa-gem"></i>
+                <h4>Granito Preto</h4>
+                <p>a partir de R$ 280/m²</p>
+            </div>
+            <div class="card-material">
+                <i class="fas fa-circle"></i>
+                <h4>Quartzito</h4>
+                <p>sob consulta</p>
+            </div>
+            <div class="card-material">
+                <i class="fas fa-wave-square"></i>
+                <h4>São Gabriel</h4>
+                <p>preço especial</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHAMADA FORTE PARA ORÇAMENTO -->
+    <section class="cta-orcamento">
+        <h3>💰 MELHOR PREÇO DE CAMPOS?</h3>
+        <p style="font-size: 1.2rem; max-width: 600px; margin: 0.5rem auto;">Fale agora mesmo e faça uma cotação. Garantimos o menor preço da região!</p>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;">
+            <a href="https://wa.me/5522999999999?text=Quero%20um%20PREÇO%20BOM%20em%20marmoraria!%20Pode%20me%20ajudar%20com%20um%20orçamento%20agora?" class="btn-whatsapp-large" target="_blank">
+                <i class="fab fa-whatsapp"></i> QUERO PREÇO BOM
+            </a>
+            <a href="tel:552227200000" class="btn-phone-large">
+                <i class="fas fa-phone-alt"></i> LIGAR
+            </a>
+        </div>
+        <p style="margin-top: 1.2rem; color: var(--primary);">⏱️ Atendimento rápido via WhatsApp ou telefone.</p>
+    </section>
+
+    <!-- PROVA SOCIAL (depoimentos) -->
+    <section class="prova-social">
+        <h2 style="font-size: 2rem; color: var(--primary);">✨ O que falam do nosso preço</h2>
+        <div class="avaliacoes">
+            <div class="avaliacao-card">
+                <div class="estrelas">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p>"Pesquisei em três marmorarias de Campos, a deles foi a mais barata e a instalação ficou perfeita!"</p>
+                <div class="cliente-info">
+                    <div class="cliente-avatar">MR</div>
+                    <div><strong>Marcos Reis</strong><br>📍 Parque Aurora</div>
+                </div>
+            </div>
+            <div class="avaliacao-card">
+                <div class="estrelas">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p>"Coloquei granito na cozinha toda. Preço bom e ainda parcelaram no cartão. Recomendo!"</p>
+                <div class="cliente-info">
+                    <div class="cliente-avatar">CL</div>
+                    <div><strong>Carla Lopes</strong><br>📍 Jardim Carioca</div>
+                </div>
+            </div>
+            <div class="avaliacao-card">
+                <div class="estrelas">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p>"Fizeram o orçamento rápido pelo WhatsApp e o preço foi o melhor que achei. Entrega antes do prazo!"</p>
+                <div class="cliente-info">
+                    <div class="cliente-avatar">FT</div>
+                    <div><strong>Felipe Tavares</strong><br>📍 Pelinca</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PERGUNTAS FREQUENTES + PREÇO -->
+    <section class="faq-section">
+        <h2 style="font-size: 2rem; color: var(--primary);">❓ Dúvidas comuns sobre preço e serviço</h2>
+        <div class="faq-grid">
+            <div class="faq-item">
+                <h3><i class="fas fa-tag"></i> Por que o preço é mais baixo?</h3>
+                <p>Trabalhamos com compra direta de blocos e temos nossa própria oficina, repassando a economia para você.</p>
+            </div>
+            <div class="faq-item">
+                <h3><i class="fas fa-calculator"></i> O orçamento é cobrado?</h3>
+                <p>Não! Orçamento é totalmente gratuito. Vamos até você medir e calcular sem compromisso.</p>
+            </div>
+            <div class="faq-item">
+                <h3><i class="fas fa-clock"></i> Qual prazo para instalar?</h3>
+                <p>Em média 5 dias úteis após a aprovação do orçamento. Para urgências, consulte-nos.</p>
+            </div>
+            <div class="faq-item">
+                <h3><i class="fas fa-credit-card"></i> Aceitam cartão?</h3>
+                <p>Sim, cartões de crédito (parcelado), débito, PIX e transferência.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ÁREA DE ATUAÇÃO EM CAMPOS -->
+    <section class="regioes">
+        <h2 style="font-size: 2rem; color: var(--primary);">📍 Atendemos toda Campos dos Goytacazes</h2>
+        <div class="bairros-lista">
+            <span class="bairro-tag">Centro</span>
+            <span class="bairro-tag">Pelinca</span>
+            <span class="bairro-tag">Parque Aurora</span>
+            <span class="bairro-tag">Jardim Carioca</span>
+            <span class="bairro-tag">Pecuária</span>
+            <span class="bairro-tag">Parque Leopoldina</span>
+            <span class="bairro-tag">Parque São Caetano</span>
+            <span class="bairro-tag">Parque São Mateus</span>
+            <span class="bairro-tag">Turf Club</span>
+            <span class="bairro-tag">Parque Califórnia</span>
+            <span class="bairro-tag">Alphaville</span>
+            <span class="bairro-tag">Santo Amaro</span>
+        </div>
+
+        <div class="mapa-placeholder">
+            <i class="fas fa-map-marked-alt"></i>
+            <div>
+                <strong>Estrada do Coqueiro, 350 - Parque Aurora</strong><br>
+                (próximo ao Shopping Estrada)
+            </div>
+        </div>
+
+        <p style="text-align: center; font-size: 1.2rem; margin: 2rem 0 0;">
+            <i class="fas fa-tools"></i> Instalação em toda cidade e distritos (Santo Antônio, Goitacazes, etc).
+        </p>
+    </section>
+
+    <!-- ÚLTIMO CTA (pré-footer) -->
+    <div style="background: var(--accent); padding: 2rem; text-align: center;">
+        <h3 style="font-size: 2rem; color: var(--primary);">Cansou de preços altos?</h3>
+        <a href="https://wa.me/5522999999999?text=Preciso%20de%20um%20preço%20bom%20em%20mármore/granito%20em%20Campos!" style="background: white; color: var(--primary); padding: 1.2rem 3rem; border-radius: 60px; font-size: 1.8rem; font-weight: 800; text-decoration: none; display: inline-block; margin: 1rem 0; border: 3px solid var(--primary);">
+            <i class="fab fa-whatsapp"></i> COTAR AGORA
+        </a>
+    </div>
+
+    <footer>
+        <h3>Marmoraria Campos dos Goytacazes</h3>
+        <p>Preço bom e qualidade em mármores, granitos, quartzitos e mais.</p>
+
+        <div class="footer-contato">
+            <span><i class="fas fa-phone-alt"></i> (22) 2720-0000</span>
+            <span><i class="fab fa-whatsapp"></i> (22) 99999-9999</span>
+            <span><i class="fas fa-envelope"></i> contato@marmoriacampos.com.br</span>
+        </div>
+
+        <p style="margin-top: 2rem; font-size: 0.9rem;">© 2025 Marmoraria Campos - Todos os direitos reservados.</p>
+        <p style="font-size: 0.8rem;">Atendemos Campos dos Goytacazes e região - *Preços podem variar conforme material e metragem.</p>
+    </footer>
+</body>
+</html>
